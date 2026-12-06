@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  FlatList,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
@@ -12,6 +20,7 @@ export default function ListScreen() {
   const [coins, setCoins] = useState<Coin[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
 
   async function loadCoins() {
     setLoading(true);
@@ -50,23 +59,48 @@ export default function ListScreen() {
     );
   }
 
+  const search = query.trim().toLowerCase();
+  const filtered = coins.filter(
+    (coin) =>
+      coin.name.toLowerCase().includes(search) || coin.symbol.toLowerCase().includes(search),
+  );
+
   return (
-    <FlatList
-      style={styles.list}
-      data={coins}
-      keyExtractor={(coin) => coin.id}
-      renderItem={({ item }) => (
-        <CoinRow coin={item} onPress={() => navigation.navigate('Detail', { coin: item })} />
-      )}
-      ItemSeparatorComponent={() => <View style={styles.separator} />}
-    />
+    <View style={styles.container}>
+      <TextInput
+        style={styles.search}
+        value={query}
+        onChangeText={setQuery}
+        placeholder="Coin ara (ad veya sembol)"
+        placeholderTextColor="#999"
+        autoCorrect={false}
+        autoCapitalize="none"
+      />
+      <FlatList
+        data={filtered}
+        keyExtractor={(coin) => coin.id}
+        renderItem={({ item }) => (
+          <CoinRow coin={item} onPress={() => navigation.navigate('Detail', { coin: item })} />
+        )}
+        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        keyboardShouldPersistTaps="handled"
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  list: {
+  container: {
     flex: 1,
     backgroundColor: '#fff',
+  },
+  search: {
+    margin: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 10,
+    backgroundColor: '#f2f2f2',
+    fontSize: 15,
   },
   center: {
     flex: 1,
