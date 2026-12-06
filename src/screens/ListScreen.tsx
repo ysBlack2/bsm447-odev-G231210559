@@ -8,6 +8,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
@@ -67,15 +68,23 @@ export default function ListScreen() {
 
   return (
     <View style={styles.container}>
-      <TextInput
-        style={styles.search}
-        value={query}
-        onChangeText={setQuery}
-        placeholder="Coin ara (ad veya sembol)"
-        placeholderTextColor="#999"
-        autoCorrect={false}
-        autoCapitalize="none"
-      />
+      <View style={styles.searchBox}>
+        <Ionicons name="search" size={18} color="#999" />
+        <TextInput
+          style={styles.searchInput}
+          value={query}
+          onChangeText={setQuery}
+          placeholder="Coin ara (ad veya sembol)"
+          placeholderTextColor="#999"
+          autoCorrect={false}
+          autoCapitalize="none"
+        />
+        {query.length > 0 && (
+          <Pressable onPress={() => setQuery('')} hitSlop={10}>
+            <Ionicons name="close-circle" size={18} color="#999" />
+          </Pressable>
+        )}
+      </View>
       <FlatList
         data={filtered}
         keyExtractor={(coin) => coin.id}
@@ -83,6 +92,9 @@ export default function ListScreen() {
           <CoinRow coin={item} onPress={() => navigation.navigate('Detail', { coin: item })} />
         )}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
+        ListEmptyComponent={
+          <Text style={styles.empty}>"{query.trim()}" için sonuç bulunamadı.</Text>
+        }
         keyboardShouldPersistTaps="handled"
       />
     </View>
@@ -94,13 +106,25 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#fff',
   },
-  search: {
+  searchBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
     margin: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
+    paddingHorizontal: 12,
     borderRadius: 10,
     backgroundColor: '#f2f2f2',
+  },
+  searchInput: {
+    flex: 1,
+    paddingHorizontal: 8,
+    paddingVertical: 10,
     fontSize: 15,
+  },
+  empty: {
+    marginTop: 32,
+    textAlign: 'center',
+    fontSize: 15,
+    color: '#888',
   },
   center: {
     flex: 1,
