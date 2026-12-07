@@ -39,6 +39,11 @@ export default function ListScreen() {
     }
   }
 
+  function changeQuery(text: string) {
+    setQuery(text);
+    setVisibleCount(PAGE_SIZE);
+  }
+
   useEffect(() => {
     loadCoins();
   }, []);
@@ -78,14 +83,14 @@ export default function ListScreen() {
         <TextInput
           style={styles.searchInput}
           value={query}
-          onChangeText={setQuery}
+          onChangeText={changeQuery}
           placeholder="Coin ara (ad veya sembol)"
           placeholderTextColor="#999"
           autoCorrect={false}
           autoCapitalize="none"
         />
         {query.length > 0 && (
-          <Pressable onPress={() => setQuery('')} hitSlop={10}>
+          <Pressable onPress={() => changeQuery('')} hitSlop={10}>
             <Ionicons name="close-circle" size={18} color="#999" />
           </Pressable>
         )}
@@ -101,13 +106,20 @@ export default function ListScreen() {
           <Text style={styles.empty}>"{query.trim()}" için sonuç bulunamadı.</Text>
         }
         ListFooterComponent={
-          hasMore ? (
-            <Pressable
-              style={styles.moreButton}
-              onPress={() => setVisibleCount((count) => count + PAGE_SIZE)}
-            >
-              <Text style={styles.buttonText}>Daha fazla</Text>
-            </Pressable>
+          filtered.length > 0 ? (
+            <View style={styles.footer}>
+              <Text style={styles.counter}>
+                {visible.length} / {filtered.length} coin gösteriliyor
+              </Text>
+              {hasMore && (
+                <Pressable
+                  style={styles.moreButton}
+                  onPress={() => setVisibleCount((count) => count + PAGE_SIZE)}
+                >
+                  <Text style={styles.buttonText}>Daha fazla</Text>
+                </Pressable>
+              )}
+            </View>
           ) : undefined
         }
         keyboardShouldPersistTaps="handled"
@@ -165,11 +177,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     borderRadius: 8,
   },
+  footer: {
+    padding: 16,
+  },
+  counter: {
+    textAlign: 'center',
+    fontSize: 13,
+    color: '#888',
+  },
   moreButton: {
     alignItems: 'center',
     backgroundColor: '#F7931A',
     paddingVertical: 12,
-    margin: 16,
+    marginTop: 12,
     borderRadius: 8,
   },
   buttonText: {
