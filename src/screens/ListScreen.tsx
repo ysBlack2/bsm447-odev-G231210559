@@ -16,12 +16,15 @@ import { fetchCoins } from '../api/coingecko';
 import CoinRow from '../components/CoinRow';
 import { Coin, RootStackParamList } from '../types';
 
+const PAGE_SIZE = 10;
+
 export default function ListScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const [coins, setCoins] = useState<Coin[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   async function loadCoins() {
     setLoading(true);
@@ -65,6 +68,8 @@ export default function ListScreen() {
     (coin) =>
       coin.name.toLowerCase().includes(search) || coin.symbol.toLowerCase().includes(search),
   );
+  const visible = filtered.slice(0, visibleCount);
+  const hasMore = visibleCount < filtered.length;
 
   return (
     <View style={styles.container}>
@@ -86,7 +91,7 @@ export default function ListScreen() {
         )}
       </View>
       <FlatList
-        data={filtered}
+        data={visible}
         keyExtractor={(coin) => coin.id}
         renderItem={({ item }) => (
           <CoinRow coin={item} onPress={() => navigation.navigate('Detail', { coin: item })} />
@@ -94,6 +99,16 @@ export default function ListScreen() {
         ItemSeparatorComponent={() => <View style={styles.separator} />}
         ListEmptyComponent={
           <Text style={styles.empty}>"{query.trim()}" için sonuç bulunamadı.</Text>
+        }
+        ListFooterComponent={
+          hasMore ? (
+            <Pressable
+              style={styles.moreButton}
+              onPress={() => setVisibleCount((count) => count + PAGE_SIZE)}
+            >
+              <Text style={styles.buttonText}>Daha fazla</Text>
+            </Pressable>
+          ) : undefined
         }
         keyboardShouldPersistTaps="handled"
       />
@@ -148,6 +163,13 @@ const styles = StyleSheet.create({
     backgroundColor: '#F7931A',
     paddingVertical: 10,
     paddingHorizontal: 24,
+    borderRadius: 8,
+  },
+  moreButton: {
+    alignItems: 'center',
+    backgroundColor: '#F7931A',
+    paddingVertical: 12,
+    margin: 16,
     borderRadius: 8,
   },
   buttonText: {
