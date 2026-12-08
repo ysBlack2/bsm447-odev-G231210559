@@ -2,6 +2,7 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Coin } from '../types';
 import { formatCompact, formatPrice } from '../utils/format';
+import PriceChange from './PriceChange';
 
 type Props = {
   coin: Coin;
@@ -20,11 +21,13 @@ export default function CoinRow({ coin, onPress }: Props) {
         <Text style={styles.name} numberOfLines={1}>
           {coin.name}
         </Text>
-        <Text style={styles.symbol}>{coin.symbol.toUpperCase()}</Text>
+        <Text style={styles.symbol}>
+          {coin.symbol.toUpperCase()} · {formatCompact(coin.market_cap, '₺')}
+        </Text>
       </View>
       <View style={styles.right}>
         <Text style={styles.price}>{formatPrice(coin.current_price)}</Text>
-        <Text style={styles.marketCap}>{formatCompact(coin.market_cap, '₺')}</Text>
+        <PriceChange value={coin.price_change_percentage_24h} />
       </View>
     </Pressable>
   );
@@ -69,9 +72,5 @@ const styles = StyleSheet.create({
   price: {
     fontSize: 15,
     fontWeight: '500',
-  },
-  marketCap: {
-    fontSize: 12,
-    color: '#888',
   },
 });
