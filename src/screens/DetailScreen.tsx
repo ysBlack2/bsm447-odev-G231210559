@@ -1,14 +1,16 @@
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
+import InfoRow from '../components/InfoRow';
 import PriceChange from '../components/PriceChange';
 import { RootStackParamList } from '../types';
-import { formatPrice } from '../utils/format';
+import { formatCompact, formatDate, formatPrice } from '../utils/format';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Detail'>;
 
 export default function DetailScreen({ route }: Props) {
   const { coin } = route.params;
+  const symbol = coin.symbol.toUpperCase();
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -17,7 +19,7 @@ export default function DetailScreen({ route }: Props) {
         <View>
           <Text style={styles.name}>{coin.name}</Text>
           <Text style={styles.symbol}>
-            {coin.symbol.toUpperCase()} · Sıra #{coin.market_cap_rank}
+            {symbol} · Sıra #{coin.market_cap_rank}
           </Text>
         </View>
       </View>
@@ -29,6 +31,23 @@ export default function DetailScreen({ route }: Props) {
           {formatPrice(coin.price_change_24h)} (24 saat)
         </Text>
       </View>
+
+      <Text style={styles.sectionTitle}>Piyasa verileri</Text>
+      <InfoRow label="24s en yüksek" value={formatPrice(coin.high_24h)} />
+      <InfoRow label="24s en düşük" value={formatPrice(coin.low_24h)} />
+      <InfoRow label="Piyasa değeri" value={formatCompact(coin.market_cap, '₺')} />
+      <InfoRow label="24s işlem hacmi" value={formatCompact(coin.total_volume, '₺')} />
+      <InfoRow
+        label="Dolaşımdaki arz"
+        value={`${formatCompact(coin.circulating_supply)} ${symbol}`}
+      />
+      <InfoRow
+        label="Maksimum arz"
+        value={coin.max_supply === null ? '—' : `${formatCompact(coin.max_supply)} ${symbol}`}
+      />
+      <InfoRow label="Tüm zamanların zirvesi" value={formatPrice(coin.ath)} />
+      <InfoRow label="Zirve tarihi" value={formatDate(coin.ath_date)} />
+      <InfoRow label="Son güncelleme" value={formatDate(coin.last_updated)} />
     </ScrollView>
   );
 }
@@ -73,5 +92,11 @@ const styles = StyleSheet.create({
     marginLeft: 8,
     fontSize: 14,
     color: '#888',
+  },
+  sectionTitle: {
+    marginTop: 28,
+    marginBottom: 4,
+    fontSize: 17,
+    fontWeight: 'bold',
   },
 });
