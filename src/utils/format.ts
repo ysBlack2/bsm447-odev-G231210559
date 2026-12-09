@@ -16,7 +16,8 @@ export function formatPrice(value: number | null): string {
   if (value === null) return '—';
   const abs = Math.abs(value);
   const decimals = abs >= 1 ? 2 : abs >= 0.01 ? 4 : 8;
-  return `₺${formatNumber(value, decimals)}`;
+  const sign = value < 0 ? '-' : '';
+  return `${sign}₺${formatNumber(abs, decimals)}`;
 }
 
 export function formatCompact(value: number | null, prefix = ''): string {
