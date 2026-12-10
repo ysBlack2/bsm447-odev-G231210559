@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import InfoRow from '../components/InfoRow';
@@ -25,7 +24,6 @@ function buildSummary(coin: Coin): string {
 export default function DetailScreen({ route }: Props) {
   const { coin } = route.params;
   const symbol = coin.symbol.toUpperCase();
-  const [expanded, setExpanded] = useState(false);
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -48,12 +46,7 @@ export default function DetailScreen({ route }: Props) {
       </View>
 
       <Text style={styles.sectionTitle}>Özet</Text>
-      <Text style={styles.summary} numberOfLines={expanded ? undefined : 3}>
-        {buildSummary(coin)}
-      </Text>
-      <Pressable onPress={() => setExpanded((value) => !value)} hitSlop={8}>
-        <Text style={styles.toggle}>{expanded ? 'Gizle' : 'Devamını göster'}</Text>
-      </Pressable>
+      <Text style={styles.summary}>{buildSummary(coin)}</Text>
 
       <Text style={styles.sectionTitle}>Piyasa verileri</Text>
       <InfoRow label="24s en yüksek" value={formatPrice(coin.high_24h)} />
@@ -126,11 +119,5 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 22,
     color: '#333',
-  },
-  toggle: {
-    marginTop: 6,
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#F7931A',
   },
 });

@@ -16,22 +16,15 @@ export default function InfoRow({ label, value }: Props) {
 
 const styles = StyleSheet.create({
   row: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 10,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#ddd',
+    paddingVertical: 8,
   },
   label: {
-    fontSize: 14,
+    fontSize: 13,
     color: '#888',
   },
   value: {
-    flexShrink: 1,
-    marginLeft: 12,
-    fontSize: 14,
+    marginTop: 2,
+    fontSize: 15,
     fontWeight: '600',
-    textAlign: 'right',
   },
 });
