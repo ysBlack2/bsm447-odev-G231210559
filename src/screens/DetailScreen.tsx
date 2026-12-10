@@ -1,16 +1,31 @@
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import InfoRow from '../components/InfoRow';
 import PriceChange from '../components/PriceChange';
-import { RootStackParamList } from '../types';
-import { formatCompact, formatDate, formatPrice } from '../utils/format';
+import { Coin, RootStackParamList } from '../types';
+import { formatCompact, formatDate, formatPercent, formatPrice } from '../utils/format';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Detail'>;
+
+function buildSummary(coin: Coin): string {
+  const symbol = coin.symbol.toUpperCase();
+  return (
+    `${coin.name} (${symbol}), piyasa değerine göre ${coin.market_cap_rank}. sıradaki kripto paradır. ` +
+    `Güncel fiyatı ${formatPrice(coin.current_price)}, son 24 saatteki değişimi ${formatPercent(coin.price_change_percentage_24h)}. ` +
+    `Gün içinde fiyat ${formatPrice(coin.low_24h)} ile ${formatPrice(coin.high_24h)} arasında hareket etti. ` +
+    `Piyasa değeri ${formatCompact(coin.market_cap, '₺')}, 24 saatlik işlem hacmi ${formatCompact(coin.total_volume, '₺')}. ` +
+    `Tüm zamanların en yüksek fiyatı ${formatPrice(coin.ath)} ile ${formatDate(coin.ath_date)} tarihinde görüldü; ` +
+    `güncel fiyatın bu zirveye göre farkı ${formatPercent(coin.ath_change_percentage)}. ` +
+    `Dolaşımda ${formatCompact(coin.circulating_supply)} ${symbol} bulunuyor.`
+  );
+}
 
 export default function DetailScreen({ route }: Props) {
   const { coin } = route.params;
   const symbol = coin.symbol.toUpperCase();
+  const [expanded, setExpanded] = useState(false);
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -31,6 +46,14 @@ export default function DetailScreen({ route }: Props) {
           {formatPrice(coin.price_change_24h)} (24 saat)
         </Text>
       </View>
+
+      <Text style={styles.sectionTitle}>Özet</Text>
+      <Text style={styles.summary} numberOfLines={expanded ? undefined : 3}>
+        {buildSummary(coin)}
+      </Text>
+      <Pressable onPress={() => setExpanded((value) => !value)} hitSlop={8}>
+        <Text style={styles.toggle}>{expanded ? 'Gizle' : 'Devamını göster'}</Text>
+      </Pressable>
 
       <Text style={styles.sectionTitle}>Piyasa verileri</Text>
       <InfoRow label="24s en yüksek" value={formatPrice(coin.high_24h)} />
@@ -98,5 +121,16 @@ const styles = StyleSheet.create({
     marginBottom: 4,
     fontSize: 17,
     fontWeight: 'bold',
+  },
+  summary: {
+    fontSize: 15,
+    lineHeight: 22,
+    color: '#333',
+  },
+  toggle: {
+    marginTop: 6,
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#F7931A',
   },
 });
