@@ -1,8 +1,10 @@
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import InfoRow from '../components/InfoRow';
 import PriceChange from '../components/PriceChange';
+import { isSaved, toggleSaved } from '../storage/savedCoins';
 import { Coin, RootStackParamList } from '../types';
 import { formatCompact, formatDate, formatPercent, formatPrice } from '../utils/format';
 
@@ -24,6 +26,16 @@ function buildSummary(coin: Coin): string {
 export default function DetailScreen({ route }: Props) {
   const { coin } = route.params;
   const symbol = coin.symbol.toUpperCase();
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    isSaved(coin.id).then(setSaved);
+  }, [coin.id]);
+
+  async function handleSave() {
+    const nowSaved = await toggleSaved(coin);
+    setSaved(nowSaved);
+  }
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -44,6 +56,10 @@ export default function DetailScreen({ route }: Props) {
           {formatPrice(coin.price_change_24h)} (24 saat)
         </Text>
       </View>
+
+      <Pressable style={styles.saveButton} onPress={handleSave}>
+        <Text style={styles.saveText}>{saved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}</Text>
+      </Pressable>
 
       <Text style={styles.sectionTitle}>Özet</Text>
       <Text style={styles.summary}>{buildSummary(coin)}</Text>
@@ -108,6 +124,18 @@ const styles = StyleSheet.create({
     marginLeft: 8,
     fontSize: 14,
     color: '#888',
+  },
+  saveButton: {
+    alignItems: 'center',
+    marginTop: 20,
+    paddingVertical: 12,
+    borderRadius: 8,
+    backgroundColor: '#F7931A',
+  },
+  saveText: {
+    color: '#fff',
+    fontSize: 15,
+    fontWeight: '600',
   },
   sectionTitle: {
     marginTop: 28,
