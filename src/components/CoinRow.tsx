@@ -5,13 +5,14 @@ import { formatPrice } from '../utils/format';
 
 type Props = {
   coin: Coin;
-  onPress: () => void;
+  onPress?: () => void;
 };
 
 export default function CoinRow({ coin, onPress }: Props) {
   return (
     <Pressable
       onPress={onPress}
+      disabled={!onPress}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
       <Text style={styles.rank}>{coin.market_cap_rank}</Text>
