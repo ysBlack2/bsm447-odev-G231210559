@@ -1,4 +1,4 @@
-# CryptoApp · Kripto Para Takibi
+# UniCrypto · Kripto Para Takibi
 
 BSM447 Mobil Uygulama Geliştirme dönem ödevi.
 
