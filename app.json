@@ -10,6 +10,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.g231210559.unicrypto",
       "adaptiveIcon": {
         "backgroundColor": "#F7931A",
         "foregroundImage": "./assets/adaptive-icon.png"
@@ -21,6 +22,11 @@
     },
     "plugins": [
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "628b21b9-c98e-4fd9-aba9-fb36af2c4a7b"
+      }
+    }
   }
 }
