@@ -38,6 +38,7 @@ Anahtarsız kullanımda dakikalık istek sınırı olduğu için veri uygulama a
 - React Navigation 7 (native-stack, bottom-tabs)
 - AsyncStorage
 - @expo/vector-icons (Ionicons)
+- EAS Build (Android APK)
 
 ## Çalıştırma
 
@@ -50,12 +51,16 @@ Telefondaki Expo Go uygulamasıyla QR kodu okutun.
 
 ## Ekran görüntüleri
 
-_Eklenecek._
+| Liste | Detay | Detay (piyasa verileri) | Kaydedilenler |
+|---|---|---|---|
+| <img src="docs/screenshots/liste.jpeg" width="200"> | <img src="docs/screenshots/detay.jpeg" width="200"> | <img src="docs/screenshots/detay-2.jpeg" width="200"> | <img src="docs/screenshots/kaydedilenler.jpeg" width="200"> |
 
 ## APK
 
-_Eklenecek._
+EAS Build (`eas build -p android --profile preview`) ile üretildi:
+
+**[UniCrypto APK'yı indir](https://expo.dev/artifacts/eas/delFmVncnHrxROm_fJAcIlE69RzzgGBe4j9F0syCzmQ.apk)**
 
 ## Ekran kaydı
 
-_Eklenecek._
+**[Üç ekranı gösteren ekran kaydı (1 dakika)](https://drive.google.com/file/d/1KbniuEszcxb2BgEbd7FkUxPHJFJCv0bx/view?usp=sharing)**
