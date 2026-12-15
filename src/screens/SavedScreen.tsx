@@ -4,6 +4,7 @@ import { useFocusEffect } from '@react-navigation/native';
 
 import CoinRow from '../components/CoinRow';
 import { loadSaved } from '../storage/savedCoins';
+import { colors } from '../theme';
 import { Coin } from '../types';
 
 export default function SavedScreen() {
@@ -28,6 +29,6 @@ export default function SavedScreen() {
 const styles = StyleSheet.create({
   list: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
 });

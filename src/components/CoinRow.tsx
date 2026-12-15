@@ -1,6 +1,7 @@
 import { Image, Pressable, StyleSheet, Text } from 'react-native';
 
 import { Coin } from '../types';
+import { colors } from '../theme';
 import { formatPrice } from '../utils/format';
 
 type Props = {
@@ -29,15 +30,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 12,
     paddingHorizontal: 16,
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
   pressed: {
-    backgroundColor: '#f2f2f2',
+    backgroundColor: colors.card,
   },
   rank: {
     width: 28,
     fontSize: 13,
-    color: '#888',
+    color: colors.muted,
   },
   image: {
     width: 32,
@@ -49,9 +50,11 @@ const styles = StyleSheet.create({
     marginRight: 8,
     fontSize: 16,
     fontWeight: '600',
+    color: colors.text,
   },
   price: {
     fontSize: 15,
     fontWeight: '500',
+    color: colors.text,
   },
 });

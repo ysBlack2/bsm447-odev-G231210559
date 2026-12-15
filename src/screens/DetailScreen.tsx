@@ -5,6 +5,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import InfoRow from '../components/InfoRow';
 import PriceChange from '../components/PriceChange';
 import { isSaved, toggleSaved } from '../storage/savedCoins';
+import { colors } from '../theme';
 import { Coin, RootStackParamList } from '../types';
 import { formatCompact, formatDate, formatPercent, formatPrice } from '../utils/format';
 
@@ -87,7 +88,7 @@ export default function DetailScreen({ route }: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
   content: {
     padding: 20,
@@ -105,15 +106,17 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 22,
     fontWeight: 'bold',
+    color: colors.text,
   },
   symbol: {
     fontSize: 14,
-    color: '#888',
+    color: colors.muted,
     marginTop: 2,
   },
   price: {
     fontSize: 32,
     fontWeight: 'bold',
+    color: colors.text,
   },
   changeRow: {
     flexDirection: 'row',
@@ -123,17 +126,17 @@ const styles = StyleSheet.create({
   changeAmount: {
     marginLeft: 8,
     fontSize: 14,
-    color: '#888',
+    color: colors.muted,
   },
   saveButton: {
     alignItems: 'center',
     marginTop: 20,
     paddingVertical: 12,
     borderRadius: 8,
-    backgroundColor: '#F7931A',
+    backgroundColor: colors.primary,
   },
   saveText: {
-    color: '#fff',
+    color: colors.text,
     fontSize: 15,
     fontWeight: '600',
   },
@@ -142,10 +145,11 @@ const styles = StyleSheet.create({
     marginBottom: 4,
     fontSize: 17,
     fontWeight: 'bold',
+    color: colors.text,
   },
   summary: {
     fontSize: 15,
     lineHeight: 22,
-    color: '#333',
+    color: colors.muted,
   },
 });

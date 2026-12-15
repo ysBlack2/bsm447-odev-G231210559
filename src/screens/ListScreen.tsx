@@ -6,6 +6,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import { fetchCoins } from '../api/coingecko';
 import CoinRow from '../components/CoinRow';
+import { colors } from '../theme';
 import { Coin, RootStackParamList } from '../types';
 
 const PAGE_SIZE = 10;
@@ -43,13 +44,13 @@ export default function ListScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.searchBox}>
-        <Ionicons name="search" size={18} color="#999" />
+        <Ionicons name="search" size={18} color={colors.muted} />
         <TextInput
           style={styles.searchInput}
           value={query}
           onChangeText={changeQuery}
           placeholder="Coin ara (ad veya sembol)"
-          placeholderTextColor="#999"
+          placeholderTextColor={colors.muted}
           autoCorrect={false}
           autoCapitalize="none"
         />
@@ -79,7 +80,7 @@ export default function ListScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
   searchBox: {
     flexDirection: 'row',
@@ -87,23 +88,24 @@ const styles = StyleSheet.create({
     margin: 12,
     paddingHorizontal: 12,
     borderRadius: 10,
-    backgroundColor: '#f2f2f2',
+    backgroundColor: colors.card,
   },
   searchInput: {
     flex: 1,
     paddingHorizontal: 8,
     paddingVertical: 10,
     fontSize: 15,
+    color: colors.text,
   },
   moreButton: {
     alignItems: 'center',
-    backgroundColor: '#F7931A',
+    backgroundColor: colors.primary,
     paddingVertical: 12,
     margin: 16,
     borderRadius: 8,
   },
   moreText: {
-    color: '#fff',
+    color: colors.text,
     fontSize: 15,
     fontWeight: '600',
   },

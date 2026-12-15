@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
+import { colors } from '../theme';
 import { formatPercent } from '../utils/format';
 
 type Props = {
@@ -9,7 +10,7 @@ type Props = {
 };
 
 export default function PriceChange({ value, size = 13 }: Props) {
-  const color = value === null || value === 0 ? '#888' : value > 0 ? '#16a34a' : '#dc2626';
+  const color = value === null || value === 0 ? colors.muted : value > 0 ? colors.up : colors.down;
   const icon = value !== null && value > 0 ? 'caret-up' : 'caret-down';
 
   return (

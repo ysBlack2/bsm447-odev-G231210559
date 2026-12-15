@@ -1,5 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { colors } from '../theme';
+
 type Props = {
   label: string;
   value: string;
@@ -20,11 +22,12 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 13,
-    color: '#888',
+    color: colors.muted,
   },
   value: {
     marginTop: 2,
     fontSize: 15,
     fontWeight: '600',
+    color: colors.text,
   },
 });
